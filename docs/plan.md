@@ -84,7 +84,7 @@ One rule sits under all of it: **models propose, code decides.** Plain code deci
 
 ### 3.5 Boards, dispatcher and communication
 
-- **Card states:** `Triage` → `Todo` → `Ready` → `In Progress` → `Review` → `Owner Approval` → `Done`, plus `Blocked`. A transition table in code lists which moves are allowed and who may make each one.
+- **Card states:** `Triage` → `To Do` → `Ready` → `In Progress` → `Review` → `Owner Approval` → `Done`, plus `Blocked`. A transition table in code lists which moves are allowed and who may make each one.
 - **Review:** deterministic checks run first (the handoff payload matches its schema; amounts are within caps). Then the department lead reviews. In the MVP, the owner reviews.
 - **Dispatcher** wakes an agent only when: a card for its role enters `Ready`; it is `@mentioned`; or it is its turn in a meeting. Every wake checks the budget first.
 - **Handoffs between departments:** an agent never writes to another department's board. It emits a handoff object (target department, card type, payload). The router checks it against the handoff contract table (which department may request what, with which payload schema) and creates the card.
