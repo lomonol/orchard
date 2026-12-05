@@ -48,6 +48,7 @@ flowchart LR
 | [`docs/plan.md`](docs/plan.md) | Product and system plan: components, risk model, data model, licensing, worked example |
 | [`docs/mvp.md`](docs/mvp.md) | MVP scope, exit-gate tests, build order, open questions |
 | [`docs/decisions.md`](docs/decisions.md) | Design decisions and the case behind each one |
+| [`docs/build-pipeline.md`](docs/build-pipeline.md) | How code gets written: task cutting, briefs, checks, the model ladder |
 | [`ROADMAP.md`](ROADMAP.md) | Phases and status |
 | [`AGENTS.md`](AGENTS.md) | Rules for coding agents working in this repo |
 

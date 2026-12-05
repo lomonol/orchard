@@ -11,3 +11,4 @@
 # Per-developer agent rules and local settings
 CLAUDE.local.md
 .claude/settings.local.json
+.build/
