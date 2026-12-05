@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+
+# Secrets and local state: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Per-developer agent rules and local settings
+CLAUDE.local.md
+.claude/settings.local.json
