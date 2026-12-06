@@ -1,6 +1,6 @@
 # Orchard: product and system plan
 
-Status: planning. No code yet. Build order: [`ROADMAP.md`](../ROADMAP.md) and [`docs/mvp.md`](mvp.md). The reasons behind each design choice are in [`docs/decisions.md`](decisions.md).
+Status: planning. No code yet. Build order: [`ROADMAP.md`](../ROADMAP.md). The reasons behind each design choice are in [`docs/decisions.md`](decisions.md).
 
 ## 1. What Orchard is
 

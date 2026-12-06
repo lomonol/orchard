@@ -84,13 +84,13 @@ Each entry: the decision, and the case that makes it necessary. Changing a decis
 
 ## D17. The agent loop uses LangGraph, inside Orchard's controls
 
-- **Decision:** T10 builds the agent's step loop as a LangGraph graph (the `langgraph` package only, no LangChain model wrappers). The graph runs once per wake. Every node that calls a model goes through Orchard's model client; every node that calls a tool goes through the gateway (`call_tool`). Owner approval ends the run with the card in `Owner Approval`; it is not a LangGraph interrupt. No LangGraph checkpointer in the MVP: the card and its traces are the state between wakes.
-- **Why:** The maintainer chose LangGraph over a plain loop (MVP Q4). The limits keep the dispatcher in charge of when an agent runs (wake, hop and budget limits), keep the gateway as the only path to side effects, keep the fake model working in CI, and keep PostgreSQL tables as the one place state lives (D13).
+- **Decision:** The agent's step loop is a LangGraph graph (the `langgraph` package only, no LangChain model wrappers). The graph runs once per wake. Every node that calls a model goes through Orchard's model client; every node that calls a tool goes through the gateway (`call_tool`). Owner approval ends the run with the card in `Owner Approval`; it is not a LangGraph interrupt. No LangGraph checkpointer in the MVP: the card and its traces are the state between wakes.
+- **Why:** The maintainer chose LangGraph over a plain loop. The limits keep the dispatcher in charge of when an agent runs (wake, hop and budget limits), keep the gateway as the only path to side effects, keep the fake model working in CI, and keep PostgreSQL tables as the one place state lives (D13).
 
 ## D18. The control plane is a React app on a JSON API
 
 - **Decision:** The owner UI is a React single-page app in TypeScript, built with Vite, in `web/`. FastAPI serves the built files and a JSON API under `/api` from the same origin, so there is no cross-origin setup. Owner login uses a session cookie (`HttpOnly`, `Secure`, `SameSite=Strict`), and every request that changes something must also send the header `X-Orchard-Request: 1`, which other sites cannot add. Every permission check (owner, manager, viewer) runs on the server; the UI only hides what the server would refuse.
-- **Why:** The maintainer chose React over server-rendered pages (MVP Q2). Boards and the Simulation Theater are interactive enough to use it. Serving it from the same origin keeps the install to one container; checking permissions in the API, not the UI, keeps approvals safe even if someone calls the API directly.
+- **Why:** The maintainer chose React over server-rendered pages. Boards and the Simulation Theater are interactive enough to use it. Serving it from the same origin keeps the install to one container; checking permissions in the API, not the UI, keeps approvals safe even if someone calls the API directly.
 
 ## D19. Licence terms for BSL 1.1
 
@@ -100,4 +100,4 @@ Each entry: the decision, and the case that makes it necessary. Changing a decis
   - **Additional Use Grant:** You may use the Licensed Work in production to run your own organisation's agents. You may not offer it to third parties as a hosted or managed service that competes with Orchard.
   - **Change Date:** four years after the release of each version.
   - **Change License:** Apache License 2.0.
-- **Why:** The maintainer chose the common BSL pattern (MVP Q5 put the file in the first code commit, T1). Self-hosting businesses can use it freely; only a competing hosted offering needs a commercial licence, which matches D15.
+- **Why:** The maintainer chose the common BSL pattern; the `LICENSE` file lands with the first code commit. Self-hosting businesses can use it freely; only a competing hosted offering needs a commercial licence, which matches D15.

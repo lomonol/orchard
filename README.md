@@ -46,15 +46,13 @@ flowchart LR
 | File | Contents |
 | :--- | :--- |
 | [`docs/plan.md`](docs/plan.md) | Product and system plan: components, risk model, data model, licensing, worked example |
-| [`docs/mvp.md`](docs/mvp.md) | MVP scope, exit-gate tests, build order, open questions |
 | [`docs/decisions.md`](docs/decisions.md) | Design decisions and the case behind each one |
-| [`docs/build-pipeline.md`](docs/build-pipeline.md) | How code gets written: task cutting, briefs, checks, the model ladder |
 | [`ROADMAP.md`](ROADMAP.md) | Phases and status |
 | [`AGENTS.md`](AGENTS.md) | Rules for coding agents working in this repo |
 
 ## Planned stack
 
-Self-hosted with Docker Compose; PostgreSQL with `pgvector` as the only datastore; MCP (Model Context Protocol) connectors behind a tool gateway; any model provider or a local model per role tier. The backend language and UI approach are open questions in [`docs/mvp.md`](docs/mvp.md).
+Self-hosted with Docker Compose; PostgreSQL with `pgvector` as the only datastore; a Python (FastAPI) backend with a LangGraph agent loop inside Orchard's controls (D17); a React and TypeScript owner UI on a same-origin JSON API (D18); MCP (Model Context Protocol) connectors behind a tool gateway; any model provider or a local model per role tier.
 
 ## Licence
 

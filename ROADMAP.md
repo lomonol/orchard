@@ -4,7 +4,7 @@ Phases are milestones, not dates. A phase starts only when the one before it pas
 
 | Phase | Name | Status |
 | :- | :--- | :--- |
-| 0 | Plan and design decisions | In progress |
+| 0 | Plan and design decisions | Done |
 | 1 | MVP: the governance loop | Not started |
 | 2 | Real connectors and fuller sandbox | Not started |
 | 3 | Teams: leads, meetings, multi-user | Not started |
@@ -15,12 +15,11 @@ Phases are milestones, not dates. A phase starts only when the one before it pas
 
 - Product and system plan ([`docs/plan.md`](docs/plan.md)).
 - Decision log ([`docs/decisions.md`](docs/decisions.md)).
-- MVP scope, build order and exit gate ([`docs/mvp.md`](docs/mvp.md)).
-- **Exit:** every open question in `docs/mvp.md` that blocks T1 is answered.
+- **Exit:** every design question that blocks the first MVP task is answered.
 
 ## Phase 1: MVP, the governance loop (v0.1)
 
-A thin version of every part, run end to end on the Highland Roasters example with built-in demo connectors. Full detail: [`docs/mvp.md`](docs/mvp.md).
+A thin version of every part, run end to end on the Highland Roasters example with built-in demo connectors.
 
 - Install, setup wizard, tool gateway, three demo connectors.
 - Architect org chart and policy register.
@@ -29,7 +28,7 @@ A thin version of every part, run end to end on the Highland Roasters example wi
 - Owner Approval with hash-bound payloads and the executor.
 - Scoped hybrid search, append-only redacted traces.
 - QA agent with owner approval on every proposal; role versions and rollback.
-- **Exit:** the 14 exit-gate tests in `docs/mvp.md` pass in CI.
+- **Exit:** the MVP exit-gate tests (the full governance loop on the example company) pass in CI.
 
 ## Phase 2: Real connectors and fuller sandbox (v0.2)
 
