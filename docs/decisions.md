@@ -91,3 +91,13 @@ Each entry: the decision, and the case that makes it necessary. Changing a decis
 
 - **Decision:** The owner UI is a React single-page app in TypeScript, built with Vite, in `web/`. FastAPI serves the built files and a JSON API under `/api` from the same origin, so there is no cross-origin setup. Owner login uses a session cookie (`HttpOnly`, `Secure`, `SameSite=Strict`), and every request that changes something must also send the header `X-Orchard-Request: 1`, which other sites cannot add. Every permission check (owner, manager, viewer) runs on the server; the UI only hides what the server would refuse.
 - **Why:** The maintainer chose React over server-rendered pages (MVP Q2). Boards and the Simulation Theater are interactive enough to use it. Serving it from the same origin keeps the install to one container; checking permissions in the API, not the UI, keeps approvals safe even if someone calls the API directly.
+
+## D19. Licence terms for BSL 1.1
+
+- **Decision:** `LICENSE` is the Business Source License 1.1 with these parameters:
+  - **Licensor:** Laurence Emmanuel M. Supangan.
+  - **Licensed Work:** Orchard, each version as released.
+  - **Additional Use Grant:** You may use the Licensed Work in production to run your own organisation's agents. You may not offer it to third parties as a hosted or managed service that competes with Orchard.
+  - **Change Date:** four years after the release of each version.
+  - **Change License:** Apache License 2.0.
+- **Why:** The maintainer chose the common BSL pattern (MVP Q5 put the file in the first code commit, T1). Self-hosting businesses can use it freely; only a competing hosted offering needs a commercial licence, which matches D15.
