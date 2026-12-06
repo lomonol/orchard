@@ -81,3 +81,8 @@ Each entry: the decision, and the case that makes it necessary. Changing a decis
 
 - **Decision:** Scorecards state "passed N of M scenarios" and list known mock gaps.
 - **Why:** Mocks act the way their fixtures say. Real systems have rate limits, partial failures and edge cases a mock may not cover. A claim of "proven safe" would not hold up with a security reviewer.
+
+## D17. The agent loop uses LangGraph, inside Orchard's controls
+
+- **Decision:** T10 builds the agent's step loop as a LangGraph graph (the `langgraph` package only, no LangChain model wrappers). The graph runs once per wake. Every node that calls a model goes through Orchard's model client; every node that calls a tool goes through the gateway (`call_tool`). Owner approval ends the run with the card in `Owner Approval`; it is not a LangGraph interrupt. No LangGraph checkpointer in the MVP: the card and its traces are the state between wakes.
+- **Why:** The maintainer chose LangGraph over a plain loop (MVP Q4). The limits keep the dispatcher in charge of when an agent runs (wake, hop and budget limits), keep the gateway as the only path to side effects, keep the fake model working in CI, and keep PostgreSQL tables as the one place state lives (D13).
